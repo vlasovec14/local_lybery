@@ -13,4 +13,21 @@
       {% endfor %}
     </dl>
   </div>
+
+  {% if perms.catalog.change_author %}
+    <p>
+      <a href="{% url 'author-update' author.pk %}">
+        Редактировать автора
+      </a>
+    </p>
+  {% endif %}
+
+  {% if perms.catalog.delete_author %}
+    <p>
+      <a href="{% url 'author-delete' author.pk %}">
+        Удалить автора
+      </a>
+    </p>
+  {% endif %}
+
 {% endblock %}

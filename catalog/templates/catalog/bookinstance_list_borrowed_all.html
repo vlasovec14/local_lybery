@@ -1,0 +1,25 @@
+{% extends "base_generic.html" %}
+
+{% block content %}
+  <h1>Все выданные книги</h1>
+
+  {% if bookinstance_list %}
+    <ul>
+      {% for bookinst in bookinstance_list %}
+        <li class="{% if bookinst.is_overdue %}text-danger{% endif %}">
+          <a href="{% url 'book-detail' bookinst.book.pk %}">
+            {{ bookinst.book.title }}
+          </a>
+          — {{ bookinst.borrower }}
+          — {{ bookinst.due_back }}
+
+          <a href="{% url 'renew-book-librarian' bookinst.pk %}">
+            Продлить
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>Выданных книг нет.</p>
+  {% endif %}
+{% endblock %}
