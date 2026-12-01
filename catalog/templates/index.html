@@ -1,0 +1,15 @@
+{% extends "base_generic.html" %}
+
+{% block content %}
+  <h1>Local Library — Главная</h1>
+  <p>Добро пожаловать в <em>LocalLibrary</em>, учебный сайт на Django.</p>
+  <h2>Статистика каталога</h2>
+  <p>В библиотеке сейчас:</p>
+  <ul>
+    <li><strong>Книг:</strong> {{ num_books }}</li>
+    <li><strong>Экземпляров:</strong> {{ num_instances }}</li>
+    <li><strong>Доступно экземпляров:</strong> {{ num_instances_available }}</li>
+    <li><strong>Авторов:</strong> {{ num_authors }}</li>
+  </ul>
+  <p>Вы посетили эту страницу {{ num_visits }} раз(а).</p>
+{% endblock %}
