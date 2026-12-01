@@ -11,5 +11,6 @@
     <li><strong>Доступно экземпляров:</strong> {{ num_instances_available }}</li>
     <li><strong>Авторов:</strong> {{ num_authors }}</li>
   </ul>
-  <p>Вы посетили эту страницу {{ num_visits }} раз(а).</p>
+  <p>Вы посетили эту страницу {{ num_visits }} {% if num_visits == 1 %}раз{% elif num_visits in '2,3,4' %}раза{% else %}раз{% endif %}.</p>
+
 {% endblock %}
