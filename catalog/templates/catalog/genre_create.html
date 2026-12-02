@@ -1,0 +1,12 @@
+{% extends "base_generic.html" %}
+
+{% block content %}
+  <h1>Удалить жанр: {{ genre }}</h1>
+
+  <p>Вы уверены, что хотите удалить жанр <strong>{{ genre }}</strong>?</p>
+
+  <form action="" method="post">
+    {% csrf_token %}
+    <input type="submit" value="Да, удалить">
+  </form>
+{% endblock %}

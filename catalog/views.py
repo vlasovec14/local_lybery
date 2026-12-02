@@ -2,7 +2,7 @@ from django.shortcuts import render, get_object_or_404
 from django.views import generic
 from django.contrib.auth.mixins import (
     LoginRequiredMixin,
-    PermissionRequiredMixin
+    PermissionRequiredMixin,
 )
 from django.contrib.auth.decorators import permission_required
 from django.http import HttpResponseRedirect
@@ -117,7 +117,7 @@ class AuthorCreate(PermissionRequiredMixin, generic.CreateView):
         'first_name',
         'last_name',
         'date_of_birth',
-        'date_of_death'
+        'date_of_death',
     ]
     permission_required = 'catalog.add_author'
 
@@ -128,7 +128,7 @@ class AuthorUpdate(PermissionRequiredMixin, generic.UpdateView):
         'first_name',
         'last_name',
         'date_of_birth',
-        'date_of_death'
+        'date_of_death',
     ]
     permission_required = 'catalog.change_author'
 
@@ -137,3 +137,61 @@ class AuthorDelete(PermissionRequiredMixin, generic.DeleteView):
     model = Author
     success_url = reverse_lazy('authors')
     permission_required = 'catalog.delete_author'
+
+
+class BookCreate(PermissionRequiredMixin, generic.CreateView):
+    model = Book
+    fields = ['title', 'author', 'summary', 'isbn', 'genre']
+    permission_required = 'catalog.add_book'
+
+
+class BookUpdate(PermissionRequiredMixin, generic.UpdateView):
+    model = Book
+    fields = ['title', 'author', 'summary', 'isbn', 'genre']
+    permission_required = 'catalog.change_book'
+
+
+class BookDelete(PermissionRequiredMixin, generic.DeleteView):
+    model = Book
+    success_url = reverse_lazy('books')
+    permission_required = 'catalog.delete_book'
+
+
+class BookInstanceCreate(PermissionRequiredMixin, generic.CreateView):
+    model = BookInstance
+    fields = ['book', 'imprint', 'due_back', 'borrower', 'status']
+    success_url = reverse_lazy('all-borrowed')
+    permission_required = 'catalog.add_bookinstance'
+
+
+class BookInstanceUpdate(PermissionRequiredMixin, generic.UpdateView):
+    model = BookInstance
+    fields = ['book', 'imprint', 'due_back', 'borrower', 'status']
+    success_url = reverse_lazy('all-borrowed')
+    permission_required = 'catalog.change_bookinstance'
+
+
+class BookInstanceDelete(PermissionRequiredMixin, generic.DeleteView):
+    model = BookInstance
+    success_url = reverse_lazy('all-borrowed')
+    permission_required = 'catalog.delete_bookinstance'
+
+
+class GenreCreate(PermissionRequiredMixin, generic.CreateView):
+    model = Genre
+    fields = ['name']
+    success_url = reverse_lazy('index')
+    permission_required = 'catalog.add_genre'
+
+
+class GenreUpdate(PermissionRequiredMixin, generic.UpdateView):
+    model = Genre
+    fields = ['name']
+    success_url = reverse_lazy('index')
+    permission_required = 'catalog.change_genre'
+
+
+class GenreDelete(PermissionRequiredMixin, generic.DeleteView):
+    model = Genre
+    success_url = reverse_lazy('index')
+    permission_required = 'catalog.delete_genre'
