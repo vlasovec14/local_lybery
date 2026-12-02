@@ -5,8 +5,6 @@ from .models import Author, Genre, Book, BookInstance
 class BooksInline(admin.TabularInline):
     model = Book
 
-
-
 class BooksInstanceInline(admin.TabularInline):
     model = BookInstance
 
